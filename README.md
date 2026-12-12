@@ -79,3 +79,13 @@ cd android
 ## 6. 一键配置
 
 复制 `moss_setup.example.json` 为 `moss_setup.json`，填入你自己的地址与 API，在 App「工具」页点「一键导入配置」即可，详见 [docs/QUICK_SETUP.md](docs/QUICK_SETUP.md)。
+
+---
+
+## 7. 技术亮点与难点解决
+
+- **零构建纯原生模块化架构**：不依赖外部 CDN 与重型前端框架，使用原生 HTML/CSS/Vanilla JS（IIFE 模块划分 `storage` / `comfy` / `png_parser` / `interrogate` / `themes` / `app`），结合资源版本号缓存控制，实现移动端 WebView 秒开与极小包体积。
+- **Hybrid 跨端网络与代理破局**：针对局域网 ComfyUI 无 CORS 响应头、Android 9+ 拦截明文 HTTP、以及开发机系统代理导致内网请求超时等问题，设计了双端分流机制——Android 端通过 `CapacitorHttp` 原生通道直连并配置 `cleartext`；浏览器预览端通过 `preview_server.py` 提供同源代理，并对内网地址自动绕过系统代理。
+- **纯前端 PNG 二进制与节点图解析（`png_parser.js`）**：无需后端即可解析 PNG `tEXt` / `iTXt` / `zTXt` 元数据，兼容 ComfyUI API 图、A1111 与 NovelAI 格式；支持对 ComfyUI 有向无环图（DAG）进行逆向追踪（识别主 `KSampler`、多文本拼接节点、动态 LoRA 启用状态等），并对照远端模型列表做防 400 安全映射。
+- **AI 多轮对话改词与空间坐标控制（`interrogate.js`）**：接入 OpenAI 兼容接口实现 `/v1/models` 动态拉取、搜索与按 URL 本地缓存；通过结构化 JSON 约束与 `bbox` 方位语义标注，支持多轮中文对话写词、多人物逐框精确替换，以及预览确认 + `promptUndoStack` 一键撤销。
+- **端侧离线持久化与异步队列控制**：使用 `IndexedDB` 存储原图 Blob、360px 缩略图与提示词库，`localStorage` 持久化工作台草稿与配置；前端出图队列与远程 `/interrupt`、`/queue` 接口联动，实现任务排队、耗时追踪与真中断。
