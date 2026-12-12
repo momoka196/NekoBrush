@@ -1,4 +1,4 @@
-# MOSS Studio Mobile（安卓极简版）
+# NekoBrush（原 MOSS Studio Mobile · 安卓极简版）
 
 基于 **Web + Capacitor（方案 2）** 构建的个人安卓 ComfyUI 客户端，风格与逻辑对齐桌面端 `MOSS_Studio`，针对单手触控精简为 **3 Tab 极简交互**，零外部 CDN 依赖，可离线加载全部静态资源。
 
