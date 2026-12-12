@@ -1,0 +1,45 @@
+# ===== 依赖 / 构建产物 =====
+node_modules/
+exports/
+*.apk
+*.aab
+shots/
+__pycache__/
+*.pyc
+*.log
+*.bak
+*.bak-*
+*.tmp
+
+# ===== 签名密钥与本机配置（绝不能上传）=====
+*.jks
+*.keystore
+android/keystore.properties
+android/local.properties
+
+# ===== Android 构建缓存 / Capacitor 同步生成物 =====
+android/.gradle/
+android/build/
+android/app/build/
+android/capacitor-cordova-android-plugins/build/
+android/app/src/main/assets/public/
+android/app/src/main/assets/capacitor.config.json
+android/app/src/main/assets/capacitor.plugins.json
+.idea/
+*.iml
+
+# ===== 个人配置 / 私有数据（含地址与 API Key）=====
+moss_setup.json
+*.local.json
+角色卡/
+*_nsfw.json
+
+# ===== 内部协作与交接文档（含内网地址、本机路径）=====
+AI_HANDOFF.md
+TEAM_BRIEF.md
+AGENTS.md
+
+# ===== 根目录一次性开发/调试脚本（只保留 preview_server.py 与 apk_download_server.py）=====
+/*.py
+!/preview_server.py
+!/apk_download_server.py

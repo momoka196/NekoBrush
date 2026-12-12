@@ -1,0 +1,702 @@
+{
+  "remote": {
+    "name": "RTX 5050 算力机",
+    "comfy_url": "http://192.168.1.100:8188",
+    "ssh_enabled": true,
+    "ssh_host": "192.168.1.100",
+    "ssh_user": "Administrator",
+    "ssh_port": 22,
+    "ssh_alias": "",
+    "use_ssh_tunnel": false,
+    "tunnel_local_port": 18188,
+    "start_cmd": "C:\\ComfyUI\\start-comfyui.cmd",
+    "auto_start_on_gen": true
+  },
+  "output_dir": "C:\\MOSS_Studio\\outputs",
+  "scan_dirs": [
+    "C:\\MOSS_Studio\\outputs"
+  ],
+  "gallery_page_size": 36,
+  "default_preset_id": "fav_5_25d_gloss",
+  "presets": [
+    {
+      "id": "moss_c_group_8step",
+      "name": "MOSS C组 · 8步DMD极速",
+      "desc": "5050 MOSS 主力 C组 5 LoRA + 8步 DMD 加速（~35-45s/张）",
+      "pipeline": "moss",
+      "unet_name": "moss_image_sft_int8_convrot.safetensors",
+      "weight_dtype": "default",
+      "clip_name": "qwen3.5_9b_w4a8_gptq.safetensors",
+      "clip_type": "moss_image",
+      "vae_name": "flux2-vae.safetensors",
+      "ckpt_name": "",
+      "dmd_enabled": true,
+      "dmd_lora": "moss_image_sft_8steps_dmd_lora.safetensors",
+      "dmd_strength": 1.0,
+      "loras": [
+        {
+          "name": "moss_detail_tweaker_sft.safetensors",
+          "strength_model": 0.4,
+          "strength_clip": 0.4,
+          "enabled": true
+        },
+        {
+          "name": "moss_quality_enhance_textslider_sft.safetensors",
+          "strength_model": 0.5,
+          "strength_clip": 0.5,
+          "enabled": true
+        },
+        {
+          "name": "moss_style_dreamy_softglow_nai5v5.safetensors",
+          "strength_model": 0.5,
+          "strength_clip": 0.5,
+          "enabled": true
+        },
+        {
+          "name": "moss_style_wet_oil_painting_nai5v3.safetensors",
+          "strength_model": 0.5,
+          "strength_clip": 0.5,
+          "enabled": true
+        },
+        {
+          "name": "moss_lzzyhale_style_v1.1.safetensors",
+          "strength_model": 0.9,
+          "strength_clip": 0.9,
+          "enabled": true
+        }
+      ],
+      "use_moss_format": true,
+      "moss_suffix": ", @painterly cine, @softglow_anime",
+      "width": 896,
+      "height": 1184,
+      "steps": 8,
+      "cfg": 1.0,
+      "sampler_name": "euler",
+      "scheduler": "sgm_uniform",
+      "aura_shift": 5.0,
+      "negative": "worst quality, low quality, blurry, bad anatomy, bad hands, bad fingers, extra digits, fewer digits, fused fingers, deformed hands, extra limbs, missing limbs, watermark, signature, text, jpeg artifacts"
+    },
+    {
+      "id": "moss_c_group_10step",
+      "name": "MOSS C组 · 10步DMD主力",
+      "desc": "10步 DMD 速度与手部稳定性最佳平衡（~50s/张）",
+      "pipeline": "moss",
+      "unet_name": "moss_image_sft_int8_convrot.safetensors",
+      "weight_dtype": "default",
+      "clip_name": "qwen3.5_9b_w4a8_gptq.safetensors",
+      "clip_type": "moss_image",
+      "vae_name": "flux2-vae.safetensors",
+      "ckpt_name": "",
+      "dmd_enabled": true,
+      "dmd_lora": "moss_image_sft_8steps_dmd_lora.safetensors",
+      "dmd_strength": 1.0,
+      "loras": [
+        {
+          "name": "moss_detail_tweaker_sft.safetensors",
+          "strength_model": 0.4,
+          "strength_clip": 0.4,
+          "enabled": true
+        },
+        {
+          "name": "moss_quality_enhance_textslider_sft.safetensors",
+          "strength_model": 0.5,
+          "strength_clip": 0.5,
+          "enabled": true
+        },
+        {
+          "name": "moss_style_dreamy_softglow_nai5v5.safetensors",
+          "strength_model": 0.5,
+          "strength_clip": 0.5,
+          "enabled": true
+        },
+        {
+          "name": "moss_style_wet_oil_painting_nai5v3.safetensors",
+          "strength_model": 0.5,
+          "strength_clip": 0.5,
+          "enabled": true
+        },
+        {
+          "name": "moss_lzzyhale_style_v1.1.safetensors",
+          "strength_model": 0.9,
+          "strength_clip": 0.9,
+          "enabled": true
+        }
+      ],
+      "use_moss_format": true,
+      "moss_suffix": ", @painterly cine, @softglow_anime",
+      "width": 896,
+      "height": 1184,
+      "steps": 10,
+      "cfg": 1.0,
+      "sampler_name": "euler",
+      "scheduler": "sgm_uniform",
+      "aura_shift": 5.0,
+      "negative": "worst quality, low quality, blurry, bad anatomy, bad hands, bad fingers, extra digits, fewer digits, fused fingers, deformed hands, extra limbs, missing limbs, watermark, signature, text, jpeg artifacts"
+    },
+    {
+      "id": "moss_native_20step",
+      "name": "MOSS 原生 · 20步无DMD精修",
+      "desc": "关闭 DMD 加速，CFG 3.5 原生 20 步（负向词完全生效）",
+      "pipeline": "moss",
+      "unet_name": "moss_image_sft_int8_convrot.safetensors",
+      "weight_dtype": "default",
+      "clip_name": "qwen3.5_9b_w4a8_gptq.safetensors",
+      "clip_type": "moss_image",
+      "vae_name": "flux2-vae.safetensors",
+      "ckpt_name": "",
+      "dmd_enabled": false,
+      "dmd_lora": "moss_image_sft_8steps_dmd_lora.safetensors",
+      "dmd_strength": 1.0,
+      "loras": [
+        {
+          "name": "moss_detail_tweaker_sft.safetensors",
+          "strength_model": 0.4,
+          "strength_clip": 0.4,
+          "enabled": true
+        },
+        {
+          "name": "moss_quality_enhance_textslider_sft.safetensors",
+          "strength_model": 0.5,
+          "strength_clip": 0.5,
+          "enabled": true
+        }
+      ],
+      "use_moss_format": true,
+      "moss_suffix": "",
+      "width": 896,
+      "height": 1184,
+      "steps": 20,
+      "cfg": 3.5,
+      "sampler_name": "euler",
+      "scheduler": "sgm_uniform",
+      "aura_shift": 5.0,
+      "negative": "worst quality, low quality, blurry, bad anatomy, bad hands, bad fingers, extra digits, fewer digits, fused fingers, deformed hands, extra limbs, missing limbs, watermark, signature, text, jpeg artifacts"
+    },
+    {
+      "id": "anima_default",
+      "name": "Anima · 默认 bf16",
+      "desc": "5050 Anima 底模（精度锁 default bf16，纯文本/Danbooru 标签）",
+      "pipeline": "anima",
+      "unet_name": "anima-aesthetic-v1.1.safetensors",
+      "weight_dtype": "default",
+      "clip_name": "qwen_3_06b_base.safetensors",
+      "clip_type": "qwen_image",
+      "vae_name": "qwen_image_vae.safetensors",
+      "ckpt_name": "",
+      "dmd_enabled": false,
+      "dmd_lora": "",
+      "dmd_strength": 1.0,
+      "loras": [],
+      "use_moss_format": false,
+      "moss_suffix": "",
+      "width": 832,
+      "height": 1216,
+      "steps": 24,
+      "cfg": 4.5,
+      "sampler_name": "euler_ancestral",
+      "scheduler": "simple",
+      "aura_shift": 0.0,
+      "negative": "worst quality, low quality, score_1, score_2, score_3, blurry, bad anatomy, bad hands, extra digits"
+    }
+  ],
+  "lora_combos": [
+    {
+      "id": "fav_hq_4chars_xingxing_1152",
+      "name": "收藏 · 星砂 1152 四角色高清组",
+      "desc": "8步DMD起稿768² → bislerp1.5x → 12步er_sde精修denoise0.7；Detailer bbox0.35/dil18/crop2.5；LoRA按原图链序，DMD排末位",
+      "unet_name": "moss_image_sft_int8_convrot.safetensors",
+      "dmd_enabled": false,
+      "dmd_lora": "moss_image_sft_8steps_dmd_lora.safetensors",
+      "dmd_strength": 1.0,
+      "steps": 8,
+      "cfg": 1.0,
+      "sampler_name": "euler",
+      "scheduler": "sgm_uniform",
+      "hires_enabled": true,
+      "hires_scale": 1.5,
+      "hires_steps": 12,
+      "hires_denoise": 0.7,
+      "hires_sampler": "er_sde",
+      "hires_method": "bislerp",
+      "moss_suffix": "",
+      "trigger_hint": "jpflim",
+      "loras": [
+        {
+          "name": "MOSS\\szcb911_lora_r32.safetensors",
+          "strength_model": 0.5,
+          "strength_clip": 0.5,
+          "enabled": true
+        },
+        {
+          "name": "MOSS\\jpflim_style_step2500.safetensors",
+          "strength_model": 0.4,
+          "strength_clip": 0.4,
+          "enabled": true
+        },
+        {
+          "name": "moss_lzzyhale_style_v1.1.safetensors",
+          "strength_model": 0.5,
+          "strength_clip": 0.5,
+          "enabled": true
+        },
+        {
+          "name": "MOSS\\kzmynon_moss_v2.safetensors",
+          "strength_model": 0.5,
+          "strength_clip": 0.5,
+          "enabled": true
+        },
+        {
+          "name": "MOSS\\rda_moss1.0.safetensors",
+          "strength_model": 0.6,
+          "strength_clip": 0.6,
+          "enabled": true
+        },
+        {
+          "name": "moss_style_wet_oil_painting_nai5v3.safetensors",
+          "strength_model": 0.35,
+          "strength_clip": 0.35,
+          "enabled": true
+        },
+        {
+          "name": "PornMaster_Moss_Detail_Slider_V1.safetensors",
+          "strength_model": 2.6,
+          "strength_clip": 2.6,
+          "enabled": true
+        },
+        {
+          "name": "moss-masterpieces-moss-timestep.safetensors",
+          "strength_model": 0.5,
+          "strength_clip": 0.5,
+          "enabled": true
+        },
+        {
+          "name": "moss_image_sft_8steps_dmd_lora.safetensors",
+          "strength_model": 1.0,
+          "strength_clip": 1.0,
+          "enabled": true
+        }
+      ],
+      "tags": [
+        "MOSS",
+        "四角色组",
+        "1152",
+        "DMD链尾"
+      ]
+    },
+    {
+      "id": "fav_5_25d_gloss",
+      "name": "收藏 #5 · Base 2.5D清透润泽",
+      "desc": "Base 12步 DMD（Nyalia + 其九V2 + 降权anireal + 细节滑块；角色卡默认关闭可按需勾选）",
+      "unet_name": "moss_image_base_int8_convrot.safetensors",
+      "dmd_enabled": true,
+      "dmd_lora": "MOSS_Image_Base_8_steps_dmd_v0.1.safetensors",
+      "steps": 12,
+      "scheduler": "simple",
+      "moss_suffix": "",
+      "trigger_hint": "@nyalia, @wetgloss, @glossywet, ",
+      "loras": [
+        {
+          "name": "moss-masterpieces-moss-timestep.safetensors",
+          "strength_model": 0.55,
+          "strength_clip": 0.55,
+          "enabled": true
+        },
+        {
+          "name": "anireal_moss_lora_v1.safetensors",
+          "strength_model": 0.35,
+          "strength_clip": 0.35,
+          "enabled": true
+        },
+        {
+          "name": "MOSS-Image\\小挽昼moss.safetensors",
+          "strength_model": 1.0,
+          "strength_clip": 1.0,
+          "enabled": false
+        },
+        {
+          "name": "MOSS-Image\\Nyalia_moss_v1_lokr.safetensors",
+          "strength_model": 0.7,
+          "strength_clip": 0.7,
+          "enabled": true
+        },
+        {
+          "name": "MOSS-Image\\细节滑块-0.75-+0.75.safetensors",
+          "strength_model": 0.75,
+          "strength_clip": 0.75,
+          "enabled": true
+        },
+        {
+          "name": "MOSS-Image\\Moss-画风-高光湿润渲染（nai5其九）V2.safetensors",
+          "strength_model": 0.45,
+          "strength_clip": 0.45,
+          "enabled": true,
+          "trigger": "@wetgloss"
+        },
+        {
+          "name": "MOSS-Image\\Moss-画风-油亮湿润皮肤_000003000.safetensors",
+          "strength_model": 0.25,
+          "strength_clip": 0.25,
+          "enabled": true,
+          "trigger": "@glossywet"
+        },
+        {
+          "name": "MOSS-Image\\Moss-画风-湿润皮肤（nai5其六）_000004500.safetensors",
+          "strength_model": 0.25,
+          "strength_clip": 0.25,
+          "enabled": true,
+          "trigger": "@fineglam"
+        },
+        {
+          "name": "MOSS-Image\\Moss-Anima-style-人体部位优化-修正.safetensors",
+          "strength_model": 0.6,
+          "strength_clip": 0.6,
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "fav_8_phoebe_wet_12step",
+      "name": "收藏 #8 · 2.5D湿润菲比（12步全栈）",
+      "desc": "12-08 出图验证过的完整组合：8步DMD + 小挽昼 + Nyalia + 细节滑块 + 三支湿润画风（@wetgloss/@glossywet/@fineglam）+ muqiu 插件层。",
+      "unet_name": "moss_image_base_int8_convrot.safetensors",
+      "dmd_enabled": true,
+      "dmd_lora": "MOSS_Image_Base_8_steps_dmd_v0.1.safetensors",
+      "steps": 12,
+      "scheduler": "simple",
+      "moss_suffix": "@wetgloss, @glossywet, @fineglam, soft indoor lighting, gentle shadows, shallow depth of field, blurred background, natural skin texture, glowing moist skin, soft specular highlights, clean lineart, crisp silhouette, detailed face and eyes, high resolution",
+      "trigger_hint": "@nyalia, @wetgloss, @glossywet, ",
+      "loras": [
+        {
+          "name": "MOSS_Image_Base_8_steps_dmd_v0.1.safetensors",
+          "strength_model": 1.0,
+          "strength_clip": 1.0,
+          "trigger": "",
+          "enabled": true
+        },
+        {
+          "name": "moss-masterpieces-moss-timestep.safetensors",
+          "strength_model": 0.3,
+          "strength_clip": 0.55,
+          "trigger": "",
+          "enabled": true
+        },
+        {
+          "name": "anireal_moss_lora_v1.safetensors",
+          "strength_model": 0.35,
+          "strength_clip": 0.35,
+          "trigger": "",
+          "enabled": true
+        },
+        {
+          "name": "MOSS-Image\\小挽昼moss.safetensors",
+          "strength_model": 1.0,
+          "strength_clip": 1.0,
+          "trigger": "",
+          "enabled": true
+        },
+        {
+          "name": "MOSS-Image\\Nyalia_moss_v1_lokr.safetensors",
+          "strength_model": 0.5,
+          "strength_clip": 0.5,
+          "trigger": "",
+          "enabled": true
+        },
+        {
+          "name": "MOSS-Image\\细节滑块-0.75-+0.75.safetensors",
+          "strength_model": 0.55,
+          "strength_clip": 0.6,
+          "trigger": "",
+          "enabled": true
+        },
+        {
+          "name": "MOSS-Image\\Moss-画风-高光湿润渲染（nai5其九）V2.safetensors",
+          "strength_model": 0.45,
+          "strength_clip": 0.45,
+          "trigger": "@wetgloss",
+          "enabled": true
+        },
+        {
+          "name": "MOSS-Image\\Moss-画风-油亮湿润皮肤_000003000.safetensors",
+          "strength_model": 0.25,
+          "strength_clip": 0.25,
+          "trigger": "@glossywet",
+          "enabled": true
+        },
+        {
+          "name": "MOSS-Image\\Moss-画风-湿润皮肤（nai5其六）_000004500.safetensors",
+          "strength_model": 0.25,
+          "strength_clip": 0.25,
+          "trigger": "@fineglam",
+          "enabled": true
+        },
+        {
+          "name": "muqiu_moss_uncensored.safetensors",
+          "strength_model": 1.0,
+          "strength_clip": 1.0,
+          "trigger": "muqiu",
+          "enabled": true
+        },
+        {
+          "name": "moss_pussyV1.safetensors",
+          "strength_model": 0.55,
+          "strength_clip": 0.55,
+          "trigger": "",
+          "enabled": true
+        },
+        {
+          "name": "PornMaster_Moss_Detail_Slider_V1.safetensors",
+          "strength_model": 0.8,
+          "strength_clip": 0.8,
+          "trigger": "",
+          "enabled": true
+        }
+      ],
+      "cfg": 1.0
+    },
+    {
+      "id": "fav_c_group",
+      "name": "C组主力 · 5 LoRA",
+      "desc": "SFT 8/10步 DMD（通透清甜日系水彩）",
+      "unet_name": "moss_image_sft_int8_convrot.safetensors",
+      "dmd_enabled": true,
+      "dmd_lora": "moss_image_sft_8steps_dmd_lora.safetensors",
+      "steps": 8,
+      "scheduler": "sgm_uniform",
+      "moss_suffix": ", @painterly cine, @softglow_anime",
+      "trigger_hint": "",
+      "loras": [
+        {
+          "name": "moss_detail_tweaker_sft.safetensors",
+          "strength_model": 0.4,
+          "strength_clip": 0.4,
+          "enabled": true
+        },
+        {
+          "name": "moss_quality_enhance_textslider_sft.safetensors",
+          "strength_model": 0.5,
+          "strength_clip": 0.5,
+          "enabled": true
+        },
+        {
+          "name": "moss_style_dreamy_softglow_nai5v5.safetensors",
+          "strength_model": 0.5,
+          "strength_clip": 0.5,
+          "enabled": true
+        },
+        {
+          "name": "moss_style_wet_oil_painting_nai5v3.safetensors",
+          "strength_model": 0.5,
+          "strength_clip": 0.5,
+          "enabled": true
+        },
+        {
+          "name": "moss_lzzyhale_style_v1.1.safetensors",
+          "strength_model": 0.9,
+          "strength_clip": 0.9,
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "fav_2_semo_hands",
+      "name": "收藏 #2 · 赛璐璐+手部修正",
+      "desc": "Base 8步 DMD（干净赛璐璐 + hands_moss 手部强化）",
+      "unet_name": "moss_image_base_int8_convrot.safetensors",
+      "dmd_enabled": true,
+      "dmd_lora": "MOSS_Image_Base_8_steps_dmd_v0.1.safetensors",
+      "steps": 8,
+      "scheduler": "simple",
+      "moss_suffix": "",
+      "trigger_hint": "semo, ",
+      "loras": [
+        {
+          "name": "集装箱\\semo-moss-1_000007500.safetensors",
+          "strength_model": 0.45,
+          "strength_clip": 0.45,
+          "enabled": true
+        },
+        {
+          "name": "集装箱\\hands_moss_v1.safetensors",
+          "strength_model": 0.3,
+          "strength_clip": 0.3,
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "fav_3_sft_watercolor",
+      "name": "收藏 #3/#4 · SFT清透水彩厚涂",
+      "desc": "SFT 10步/8步 DMD（detail 0.65 + quality 0.4 + softglow 0.2 + wet_oil 0.4 + lzzy 0.9）",
+      "unet_name": "moss_image_sft_int8_convrot.safetensors",
+      "dmd_enabled": true,
+      "dmd_lora": "moss_image_sft_8steps_dmd_lora.safetensors",
+      "steps": 10,
+      "scheduler": "sgm_uniform",
+      "moss_suffix": ", @painterly cine, @softglow_anime",
+      "trigger_hint": "",
+      "loras": [
+        {
+          "name": "moss_detail_tweaker_sft.safetensors",
+          "strength_model": 0.65,
+          "strength_clip": 0.65,
+          "enabled": true
+        },
+        {
+          "name": "moss_quality_enhance_textslider_sft.safetensors",
+          "strength_model": 0.4,
+          "strength_clip": 0.4,
+          "enabled": true
+        },
+        {
+          "name": "moss_style_dreamy_softglow_nai5v5.safetensors",
+          "strength_model": 0.2,
+          "strength_clip": 0.2,
+          "enabled": true
+        },
+        {
+          "name": "moss_style_wet_oil_painting_nai5v3.safetensors",
+          "strength_model": 0.4,
+          "strength_clip": 0.4,
+          "enabled": true
+        },
+        {
+          "name": "moss_lzzyhale_style_v1.1.safetensors",
+          "strength_model": 0.9,
+          "strength_clip": 0.9,
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "fav_4_bg_addon",
+      "name": "收藏 #4外挂 · 背景电影光影4件套",
+      "desc": "通用叠搭模块（建议切「追加叠搭」模式保留当前人物画风 LoRA）",
+      "unet_name": "",
+      "dmd_enabled": null,
+      "dmd_lora": "",
+      "moss_suffix": ", @painterly cine, @softglow_anime",
+      "trigger_hint": "",
+      "loras": [
+        {
+          "name": "moss_detail_tweaker_sft.safetensors",
+          "strength_model": 0.6,
+          "strength_clip": 0.6,
+          "enabled": true
+        },
+        {
+          "name": "moss_quality_enhance_textslider_sft.safetensors",
+          "strength_model": 0.4,
+          "strength_clip": 0.4,
+          "enabled": true
+        },
+        {
+          "name": "moss_style_wet_oil_painting_nai5v3.safetensors",
+          "strength_model": 0.2,
+          "strength_clip": 0.2,
+          "enabled": true
+        },
+        {
+          "name": "moss_style_dreamy_softglow_nai5v5.safetensors",
+          "strength_model": 0.2,
+          "strength_clip": 0.2,
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "fav_6_sft_cel_191",
+      "name": "收藏 #6 · SFT清爽二次元赛璐璐",
+      "desc": "SFT 10步 DMD（semoV2 + salt_uma + SKP_v2 + 观澜 + 二游 + siwooupp）",
+      "unet_name": "moss_image_sft_int8_convrot.safetensors",
+      "dmd_enabled": true,
+      "dmd_lora": "moss_image_sft_8steps_dmd_lora.safetensors",
+      "steps": 10,
+      "scheduler": "sgm_uniform",
+      "moss_suffix": "",
+      "trigger_hint": "<|artist|>sq<|/artist|>\n@si_wooupp",
+      "loras": [
+        {
+          "name": "semo_moss_v2.safetensors",
+          "strength_model": 0.7,
+          "strength_clip": 0.7,
+          "enabled": true
+        },
+        {
+          "name": "集装箱\\betanonbeet_Moss_v1_step2600.safetensors",
+          "strength_model": 0.35,
+          "strength_clip": 0.35,
+          "enabled": true
+        },
+        {
+          "name": "集装箱\\mossNai5E585B6E4B889.Ng66.safetensors",
+          "strength_model": 0.6,
+          "strength_clip": 0.6,
+          "enabled": true
+        },
+        {
+          "name": "集装箱\\salt_style_moss_uma_v1.safetensors",
+          "strength_model": 0.69,
+          "strength_clip": 0.69,
+          "enabled": true
+        },
+        {
+          "name": "集装箱\\siwooupp_sq_000021.safetensors",
+          "strength_model": 0.61,
+          "strength_clip": 0.61,
+          "enabled": true
+        },
+        {
+          "name": "集装箱\\dlss5E4BA8CE6B8B8.nPmf.safetensors",
+          "strength_model": 0.6,
+          "strength_clip": 0.6,
+          "enabled": true
+        },
+        {
+          "name": "集装箱\\SKP_mossv2.safetensors",
+          "strength_model": 0.64,
+          "strength_clip": 0.64,
+          "enabled": true
+        },
+        {
+          "name": "集装箱\\KOOK-MOSS-SFT-观澜.safetensors",
+          "strength_model": 0.63,
+          "strength_clip": 0.63,
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "fav_7_pussy_uncensored",
+      "name": "收藏 #7 · 细节强化（muqiu+细节滑块）",
+      "desc": "Base 12步 DMD（muqiu 1.0 + pussy 0.55 + Detail 0.8；触发词 muqiu 必加）",
+      "unet_name": "moss_image_base_int8_convrot.safetensors",
+      "dmd_enabled": true,
+      "dmd_lora": "MOSS_Image_Base_8_steps_dmd_v0.1.safetensors",
+      "steps": 12,
+      "scheduler": "simple",
+      "moss_suffix": "",
+      "trigger_hint": "muqiu, ",
+      "loras": [
+        {
+          "name": "muqiu_moss_uncensored.safetensors",
+          "strength_model": 1.0,
+          "strength_clip": 1.0,
+          "enabled": true,
+          "trigger": "muqiu"
+        },
+        {
+          "name": "moss_pussyV1.safetensors",
+          "strength_model": 0.55,
+          "strength_clip": 0.55,
+          "enabled": true
+        },
+        {
+          "name": "PornMaster_Moss_Detail_Slider_V1.safetensors",
+          "strength_model": 0.8,
+          "strength_clip": 0.8,
+          "enabled": true
+        }
+      ]
+    }
+  ]
+}

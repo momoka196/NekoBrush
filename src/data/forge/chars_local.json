@@ -1,0 +1,141 @@
+[
+ {
+  "id": "char_moss_16",
+  "name": "柠糖",
+  "cat": "原创角色",
+  "trigger": "淡金单侧高马尾",
+  "noOutfit": true,
+  "chip": [
+   "ponytail",
+   "side ponytail",
+   "bangs",
+   "smile",
+   "feet"
+  ],
+  "prompt": "Bright airy full-body Japanese anime character proportion illustration on a clean pure white background, centered eye-level straight-on shot with very wide white margin above her head and below her feet. Standing relaxed facing the viewer with arms resting naturally at her sides,fluffy pale lemon-blonde hair tied in a bouncy high side ponytail on her right with a big white gingham ribbon bow, airy parted bangs and soft framing curls, big sparkling honey-amber eyes, rosy cheeks, sweet cheerful little smile"
+ },
+ {
+  "id": "char_moss_17",
+  "name": "桃桃",
+  "cat": "原创角色",
+  "trigger": "樱粉双马尾",
+  "noOutfit": true,
+  "chip": [
+   "bangs",
+   "sidelocks",
+   "blush",
+   "feet"
+  ],
+  "prompt": "Bright airy full-body Japanese anime character proportion illustration on a clean pure white background, centered eye-level straight-on shot with very wide white margin above her head and below her feet. Standing relaxed facing the viewer with arms resting naturally at her sides,fluffy sakura-pink hair in twin high curled pigtails tied with small white lace ribbons, wispy bangs and curled sidelocks, wide sparkling mint-green eyes, soft peach blush, tiny gentle neutral mouth"
+ },
+ {
+  "id": "char_moss_18",
+  "name": "雪团",
+  "cat": "原创角色",
+  "trigger": "银白内扣短发",
+  "noOutfit": true,
+  "chip": [
+   "bangs",
+   "calm",
+   "short",
+   "feet"
+  ],
+  "prompt": "Bright airy full-body Japanese anime character proportion illustration on a clean pure white background, centered eye-level straight-on shot with very wide white margin above her head and below her feet. Standing relaxed facing the viewer with arms resting naturally at her sides,fluffy silver-white short bob hair with soft inward curls, airy bangs and a small pale blue ribbon clip on one side, large clear sapphire-blue eyes, gentle rosy cheeks, soft tiny calm mouth"
+ },
+ {
+  "id": "char_moss_19",
+  "name": "布丁",
+  "cat": "原创角色",
+  "trigger": "奶油金双丸子长卷",
+  "noOutfit": true,
+  "chip": [
+   "sidelocks",
+   "smile",
+   "blush",
+   "feet"
+  ],
+  "prompt": "Bright airy full-body Japanese anime character proportion illustration on a clean pure white background, centered eye-level straight-on shot with very wide white margin above her head and below her feet. Standing relaxed facing the viewer with arms resting naturally at her sides,silky cream-blonde hair styled in cute twin high buns with long wavy locks and curly sidelocks, decorated with small cream lace bows, big warm honey-amber eyes, faint warm peach blush, sweet tiny smile"
+ },
+ {
+  "id": "char_moss_20",
+  "name": "墨墨",
+  "cat": "原创角色",
+  "trigger": "炭黑短发",
+  "noOutfit": true,
+  "chip": [
+   "bangs",
+   "blunt bangs",
+   "headband",
+   "chin-length hair",
+   "calm",
+   "feet"
+  ],
+  "prompt": "Bright airy full-body Japanese anime character proportion illustration on a clean pure white background, centered eye-level straight-on shot with very wide white margin above her head and below her feet. Standing relaxed facing the viewer with arms resting naturally at her sides,soft wavy charcoal-black chin-length hair with neat blunt bangs, delicate curled tips and a crisp white lace headband bow on top, large clear ruby-red eyes, faint rosy cheeks, cute tiny calm mouth"
+ },
+ {
+  "id": "char_moss_22",
+  "name": "奶芙",
+  "cat": "原创角色",
+  "trigger": "紫粉长波浪卷",
+  "noOutfit": true,
+  "chip": [
+   "bangs",
+   "sidelocks",
+   "wavy hair",
+   "smile",
+   "hips",
+   "feet"
+  ],
+  "prompt": "Bright airy full-body Japanese anime character proportion illustration on a clean pure white background, centered eye-level straight-on shot with very wide white margin above her head and below her feet. Standing relaxed facing the viewer with arms resting naturally at her sides,fluffy pastel lilac-pink long wavy hair flowing to her hips with airy wispy bangs, soft curled sidelocks and two tiny pearl-and-ribbon bow clips on the right side, huge sparkling pastel violet eyes, soft rosy peach cheeks, sweet gentle tiny smile"
+ },
+ {
+  "id": "char_moss_23",
+  "name": "绯羽",
+  "cat": "原创角色",
+  "trigger": "红黑内挑染短发",
+  "noOutfit": true,
+  "chip": [
+   "bangs",
+   "hairpin",
+   "smile",
+   "blush",
+   "calm",
+   "feet"
+  ],
+  "prompt": "Bright airy full-body Japanese anime character proportion illustration on a clean pure white background, centered eye-level straight-on shot with very wide white margin above her head and below her feet. Standing relaxed facing the viewer with arms resting naturally at her sides,sleek jet-black jaw-length blunt bob hair with crimson-red inner underlayer, neat parted bangs, bare head with no hat, accented with a single red-and-white camellia flower hairpin on her right side, clear bright vermilion-red eyes, faint peach blush, calm gentle tiny smile"
+ },
+ {
+  "id": "char_moss_24",
+  "name": "星砂",
+  "cat": "原创角色",
+  "trigger": "午夜蓝粗麻花辫",
+  "noOutfit": true,
+  "chip": [
+   "braid",
+   "side braid",
+   "bangs",
+   "hairpin",
+   "smile",
+   "soft smile",
+   "waist",
+   "feet"
+  ],
+  "prompt": "Bright airy full-body Japanese anime character proportion illustration on a clean pure white background, centered eye-level straight-on shot with very wide white margin above her head and below her feet. Standing relaxed facing the viewer with arms resting naturally at her sides,deep midnight-blue hair woven into one thick long side braid draped neatly over her left shoulder down to her waist, wispy side-swept bangs, bare head with no hat, decorated with a tiny silver crescent-moon hairpin, large sparkling golden-star eyes, gentle rosy cheeks, mysterious tiny soft smile"
+ },
+ {
+  "id": "char_moss_25",
+  "name": "茶栗",
+  "cat": "原创角色",
+  "trigger": "红棕低侧盘发",
+  "noOutfit": true,
+  "chip": [
+   "bun",
+   "bangs",
+   "chignon",
+   "smile",
+   "blush",
+   "feet"
+  ],
+  "prompt": "Bright airy full-body Japanese anime character proportion illustration on a clean pure white background, centered eye-level straight-on shot with very wide white margin above her head and below her feet. Standing relaxed facing the viewer with arms resting naturally at her sides,rich auburn-chestnut hair styled in a neat low side chignon bun on her left with soft side-parted bangs, bare head with no hat, accented with a small tartan plaid ribbon clip, warm clear hazel-green eyes, soft peach blush, poised tiny smile"
+ }
+]

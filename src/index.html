@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#121417" />
+  <title>NekoBrush</title>
+  <link rel="stylesheet" href="styles.css?v=71" />
+</head>
+<body>
+  <div id="app">
+    <!-- 顶部极简状态栏 -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">N</span>
+        <span class="brand-title">NekoBrush</span>
+      </div>
+      <div class="topbar-actions">
+        <button id="btn-open-queue" class="theme-trigger-btn queue-trigger-btn" type="button" title="出图队列与取消">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="3.5" cy="6" r="1" fill="currentColor"/><circle cx="3.5" cy="12" r="1" fill="currentColor"/><circle cx="3.5" cy="18" r="1" fill="currentColor"/></svg>
+          <span id="topbar-queue-badge" class="mini-dot-badge hidden">0</span>
+        </button>
+        <button id="btn-open-theme" class="theme-trigger-btn" type="button" title="外观与主题">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+        </button>
+        <button id="btn-node-pill" class="node-pill offline" type="button">
+          <span class="dot"></span>
+          <span id="node-pill-text">连接 5050...</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 主内容区 -->
+    <main class="pages">
+      <!-- ================= TAB 1: 生图 ================= -->
+      <section id="page-create" class="page active">
+        <!-- 当前收藏画风（单卡，点击弹出选择列表） -->
+        <div class="section-head">
+          <span class="section-label">收藏画风组合</span>
+          <span id="combo-total-badge" class="badge muted">0 套</span>
+        </div>
+        <button id="btn-current-combo" class="combo-current-card" type="button"></button>
+
+        <!-- 可选角色卡栏（默认空，由用户自行导入/添加） -->
+        <div class="card compact-card">
+          <div class="row-between">
+            <div class="row-gap">
+              <span class="section-label">角色卡（可选）</span>
+              <span id="char-count-badge" class="badge muted">0 张</span>
+            </div>
+            <button id="btn-open-char-modal" class="btn-mini" type="button">+ 导入 / 管理</button>
+          </div>
+          <div id="char-strip" class="chip-strip">
+            <button class="chip active" data-char-id="" type="button">不使用</button>
+          </div>
+          <div id="char-active-preview" class="sub-hint hidden"></div>
+        </div>
+
+        <!-- 1:1 原图工作流直跑状态条 -->
+        <div id="exact-graph-banner" class="card compact-card hidden" style="border:1px solid var(--accent);background:rgba(250,204,21,0.08)">
+          <div class="row-between">
+            <div style="min-width:0;flex:1">
+              <div class="section-label" style="color:var(--accent)">🎯 1:1 原图工作流直跑中</div>
+              <div id="exact-graph-summary" class="sub-hint mt-4">按原图全部节点与参数精确复刻（改词/改种子仍生效）</div>
+            </div>
+            <button id="btn-exit-exact-graph" class="btn-mini" type="button">退出直跑</button>
+          </div>
+        </div>
+
+        <!-- 提示词区 -->
+        <div class="card">
+          <div class="row-between mb-8">
+            <span class="section-label">提示词</span>
+            <div class="seg-control" id="prompt-mode-seg">
+              <button type="button" class="seg-btn active" data-mode="raw">普通文本</button>
+              <button type="button" class="seg-btn" data-mode="moss">MOSS 分框</button>
+            </div>
+          </div>
+
+          <div class="prompt-quick-bar mb-8">
+            <button id="btn-quick-interrogate" class="quick-pill-btn" type="button">📷 图片反推</button>
+            <button id="btn-open-ai-edit" class="quick-pill-btn accent" type="button">💬 AI 对话改词</button>
+            <button id="btn-strip-char" class="quick-pill-btn" type="button">🧹 剔除原角色</button>
+            <button id="btn-open-prompt-vault" class="quick-pill-btn" type="button">📚 提示词库 <span id="vault-count-badge" class="badge muted">0</span></button>
+            <button id="btn-save-current-prompt" class="quick-pill-btn" type="button">★ 存词</button>
+            <button id="btn-undo-prompt" class="quick-pill-btn accent hidden" type="button">↩ 撤销</button>
+          </div>
+
+          <!-- 普通文本模式带-->
+          <div id="prompt-raw-wrap">
+            <textarea id="inp-raw-prompt" rows="6" spellcheck="false" placeholder="输入画面描述或标签..."></textarea>
+            <div class="prompt-foot">
+              <span id="raw-prompt-count" class="sub-hint">0 字符</span>
+              <div class="row-gap">
+                <button id="btn-copy-prompt" class="text-btn" type="button">复制</button>
+                <button id="btn-clear-prompt" class="text-btn" type="button">清空</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- MOSS 分框 JSON 模式 -->
+          <div id="prompt-moss-wrap" class="hidden">
+            <label class="field-label">整体画面（summary）</label>
+            <textarea id="inp-moss-summary" rows="3" placeholder="描述整体构图、光影、氛围..."></textarea>
+            <div class="row-between mt-8 mb-6">
+              <label class="field-label">区域分框（items）</label>
+              <button id="btn-add-moss-item" class="btn-mini" type="button">+ 添加分框</button>
+            </div>
+            <div id="moss-items-list" class="stack-sm"></div>
+            <div class="prompt-foot mt-8">
+              <span id="moss-item-count" class="sub-hint">1 个分框</span>
+              <div class="row-gap">
+                <button id="btn-copy-moss" class="text-btn" type="button">复制 MOSS JSON</button>
+                <button id="btn-clear-moss" class="text-btn" type="button">清空分框</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 共用画风/触发词后缀（普通文本与 MOSS 分框两种模式均可见，提交时自动追加） -->
+          <div id="prompt-suffix-wrap" class="mt-8">
+            <label class="field-label">画风 / 触发词后缀（两种模式共用，提交自动追加）</label>
+            <input id="inp-moss-suffix" type="text" placeholder="选收藏后自动填入 @wetgloss 等触发词与画风..." />
+          </div>
+        </div>
+
+        <!-- 一行高频快捷栏 -->
+        <div class="card compact-card">
+          <div class="section-label mb-6">画幅比例</div>
+          <div id="ratio-strip" class="chip-strip">
+            <button type="button" class="chip" data-w="448" data-h="592">极速抽卡 448×592</button>
+            <button type="button" class="chip active" data-w="896" data-h="1184">2:3 竖图</button>
+            <button type="button" class="chip" data-w="1184" data-h="896">3:2 横图</button>
+            <button type="button" class="chip" data-w="1024" data-h="1024">1:1 方图</button>
+            <button type="button" class="chip" data-w="768" data-h="1344">9:16 壁纸</button>
+            <button type="button" class="chip" data-w="1344" data-h="768">16:9 横屏</button>
+          </div>
+
+          <div class="quick-controls mt-10">
+            <label id="wrap-dmd-switch" class="switch-row">
+              <input id="chk-dmd" type="checkbox" checked />
+              <span class="switch-ui"></span>
+              <span id="lbl-dmd-switch" class="switch-text">8步 DMD 加速</span>
+            </label>
+            <div class="batch-group">
+              <span class="field-label">张数</span>
+              <div id="batch-seg" class="seg-control">
+                <button type="button" class="seg-btn active" data-batch="1">1</button>
+                <button type="button" class="seg-btn" data-batch="2">2</button>
+                <button type="button" class="seg-btn" data-batch="4">4</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LoRA 组合快捷卡：未套收藏画风时也能直接加/清 LoRA，不依赖收藏 -->
+        <div id="lora-quick-card" class="card compact-card">
+          <div class="row-between">
+            <div class="row-gap">
+              <span class="section-label">LoRA 组合</span>
+              <span id="lora-quick-count" class="badge muted">0 个</span>
+            </div>
+            <div class="row-gap">
+              <button id="btn-quick-add-lora" class="btn-mini" type="button">+ 添加 LoRA</button>
+              <button id="btn-quick-clear-lora" class="btn-mini" type="button">清空</button>
+            </div>
+          </div>
+          <div id="lora-quick-chips" class="chip-strip mt-6"></div>
+          <div id="lora-quick-hint" class="sub-hint mt-6 hidden"></div>
+        </div>
+
+        <!-- 高级设置折叠抽屉 -->
+        <details id="adv-drawer" class="card accordion">
+          <summary class="accordion-head">
+            <span>高级设置（模型 / LoRA / 采样器）</span>
+            <span id="adv-summary-tag" class="badge muted">8步 · CFG 1.0</span>
+          </summary>
+          <div class="accordion-body">
+            <div class="grid-2">
+              <div class="field">
+                <label class="field-label">管线类型</label>
+                <select id="sel-pipeline">
+                  <option value="moss">MOSS (UNET)</option>
+                  <option value="anima">Anima (UNET)</option>
+                  <option value="checkpoint">Checkpoint</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="field-label">随机种子 (-1 随机)</label>
+                <input id="inp-seed" type="number" value="-1" />
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="field">
+                <label class="field-label">宽度</label>
+                <input id="inp-width" type="number" step="16" value="896" />
+              </div>
+              <div class="field">
+                <label class="field-label">高度</label>
+                <input id="inp-height" type="number" step="16" value="1184" />
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="field">
+                <label class="field-label">步数 (Steps)</label>
+                <input id="inp-steps" type="number" min="1" max="80" value="8" />
+              </div>
+              <div class="field">
+                <label class="field-label">CFG</label>
+                <input id="inp-cfg" type="number" step="0.1" min="0.5" max="20" value="1.0" />
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="field">
+                <label class="field-label">采样器</label>
+                <select id="sel-sampler"></select>
+              </div>
+              <div class="field">
+                <label class="field-label">调度器</label>
+                <select id="sel-scheduler"></select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field-label">底模 (UNET / Checkpoint)</label>
+              <select id="sel-unet"></select>
+            </div>
+
+            <div class="grid-2">
+              <div class="field">
+                <label class="field-label">CLIP</label>
+                <select id="sel-clip"></select>
+              </div>
+              <div class="field">
+                <label class="field-label">VAE</label>
+                <select id="sel-vae"></select>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="field">
+                <label class="field-label">CLIP 类型</label>
+                <input id="inp-clip-type" type="text" value="moss_image" />
+              </div>
+              <div id="field-aura-shift" class="field">
+                <label class="field-label">Aura Shift</label>
+                <input id="inp-aura-shift" type="number" step="0.5" value="3.0" />
+              </div>
+            </div>
+
+            <div id="field-dmd-lora" class="field">
+              <label id="lbl-dmd-lora" class="field-label">DMD 加速<LoRA</label>
+              <select id="sel-dmd-lora"></select>
+            </div>
+
+            <div class="field">
+              <label class="field-label">负向提示词</label>
+              <textarea id="inp-negative" rows="2" placeholder="可选，MOSS 8步 DMD 通常留空"></textarea>
+            </div>
+
+            <!-- 二阶段放大（Hires Fix，Anima 复刻常用）-->
+            <div class="field mt-8">
+              <label class="switch-row">
+                <input id="chk-hires" type="checkbox" />
+                <span class="switch-track"></span>
+                <span><strong>二阶段放大（Hires Fix · LatentUpscaleBy）</strong></span>
+              </label>
+              <div id="hires-params-wrap" class="mt-8 hidden">
+                <div class="grid-3">
+                  <div class="field">
+                    <label class="field-label">放大倍率</label>
+                    <input id="inp-hires-scale" type="number" step="0.05" min="1.05" max="2.5" value="1.3" />
+                  </div>
+                  <div class="field">
+                    <label class="field-label">精修步数</label>
+                    <input id="inp-hires-steps" type="number" min="1" max="50" value="10" />
+                  </div>
+                  <div class="field">
+                    <label class="field-label">重绘幅度</label>
+                    <input id="inp-hires-denoise" type="number" step="0.05" min="0.05" max="1.0" value="0.45" />
+                  </div>
+                </div>
+                <div class="grid-2 mt-6">
+                  <div class="field">
+                    <label class="field-label">二阶段采样器</label>
+                    <select id="sel-hires-sampler"></select>
+                  </div>
+                  <div class="field">
+                    <label class="field-label">放大算法</label>
+                    <select id="sel-hires-method">
+                      <option value="nearest-exact">nearest-exact</option>
+                      <option value="bilinear">bilinear</option>
+                      <option value="area">area</option>
+                      <option value="bicubic">bicubic</option>
+                      <option value="bislerp">bislerp</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="row-between mt-8 mb-6">
+              <span class="section-label">挂载 LoRA 列表</span>
+              <div class="row-gap">
+                <button id="btn-clear-lora" class="btn-mini" type="button">清空</button>
+                <button id="btn-add-lora" class="btn-mini" type="button">+ 添加 LoRA</button>
+              </div>
+            </div>
+            <input id="inp-lora-filter" class="search-input mb-6" type="search" placeholder="搜索 LoRA 名称关键字（加速 LoRA 已排除）" />
+            <div id="lora-list" class="stack-sm"></div>
+
+            <div class="row-between mt-12">
+              <button id="btn-save-as-combo" class="btn-secondary full-w" type="button">将当前配置存为收藏画风</button>
+            </div>
+          </div>
+        </details>
+
+        <div class="bottom-spacer"></div>
+      </section>
+
+      <!-- ================= TAB 2: 画廊 ================= -->
+      <section id="page-gallery" class="page">
+        <div class="gallery-toolbar">
+          <div class="seg-control" id="gallery-filter-seg">
+            <button type="button" class="seg-btn active" data-filter="all">全部</button>
+            <button type="button" class="seg-btn" data-filter="fav">收藏</button>
+          </div>
+          <input id="inp-gallery-search" class="search-input" type="search" placeholder="搜索提示词或模型..." />
+          <button id="btn-gallery-select" class="btn-mini" type="button">多选</button>
+        </div>
+        <div class="gallery-subbar row-between mb-8">
+          <label class="check-inline">
+            <input id="chk-auto-save-gallery" type="checkbox" />
+            <span>出图完成自动存入系统相册</span>
+          </label>
+          <span id="gallery-count-hint" class="sub-hint">0 张</span>
+        </div>
+        <div id="gallery-batch-bar" class="gallery-batch-bar hidden">
+          <span id="gallery-batch-count" class="sub-hint">已选 0 张</span>
+          <div class="row-gap">
+            <button id="btn-gallery-select-all" class="btn-mini" type="button">全选</button>
+            <button id="btn-gallery-batch-save" class="btn-mini" type="button">存相册</button>
+            <button id="btn-gallery-batch-del" class="btn-mini danger-text" type="button">删除</button>
+            <button id="btn-gallery-batch-cancel" class="btn-mini" type="button">完成</button>
+          </div>
+        </div>
+        <div id="gallery-grid" class="gallery-grid"></div>
+        <div id="gallery-more-wrap" class="mt-10 hidden">
+          <button id="btn-gallery-more" class="btn-secondary full-w" type="button">加载更多图片</button>
+        </div>
+        <div id="gallery-empty" class="empty-state hidden">
+          <p>还没有生成图片</p>
+          <p class="sub-hint">去「生图」页点一下开始生成，成品会自动保存在这里</p>
+        </div>
+      </section>
+
+      <!-- ================= TAB 3: 工具 & 设置 ================= -->
+      <section id="page-tools" class="page">
+        <!-- 普通图片反推提示词（双引擎） -->
+        <div id="card-interrogate" class="card">
+          <div class="row-between mb-8">
+            <div class="row-gap">
+              <span class="section-label">普通图片反推提示词</span>
+              <span class="badge">自动保存</span>
+            </div>
+            <button id="btn-tools-open-vault" class="link-btn" type="button">历史词库 </button>
+          </div>
+
+          <label id="interrogate-dropzone" class="upload-dropzone">
+            <input id="inp-interrogate-img" type="file" accept="image/*" hidden />
+            <span class="upload-title">选择手机相册里的普通图片</span>
+            <span class="sub-hint">支持 JPG / PNG / WebP · 结果自动保存，支持 MOSS 分框与自然语言</span>
+          </label>
+
+          <div id="interrogate-preview" class="interrogate-preview hidden">
+            <img id="interrogate-preview-img" alt="preview" />
+            <div class="interrogate-preview-info">
+              <div id="interrogate-file-name" class="combo-title">已选图片</div>
+              <div id="interrogate-file-meta" class="sub-hint">等待反推</div>
+            </div>
+            <button id="btn-change-interrogate-img" class="btn-mini" type="button">换图</button>
+          </div>
+
+          <div class="row-between mt-10 mb-8">
+            <span class="field-label" style="margin:0">反推引擎</span>
+            <div class="seg-control" id="interrogate-engine-seg">
+              <button type="button" class="seg-btn active" data-engine="5050">远程 5050</button>
+              <button type="button" class="seg-btn" data-engine="api">外部 API</button>
+            </div>
+          </div>
+
+          <!-- 引擎 A：远程 5050 -->
+          <div id="interrogate-5050-panel" class="interrogate-panel">
+            <div class="field">
+              <label class="field-label">5050 模型选择</label>
+              <select id="sel-5050-model"></select>
+            </div>
+            <div id="field-5050-format" class="field">
+              <label class="field-label">输出风格 / MOSS 格式</label>
+              <select id="sel-5050-format">
+                <option value="moss_layout">MOSS 分框 JSON（summary + items + bbox，推荐）</option>
+                <option value="MOSS 官方风格（通用 / 练人物，保留图中文字）'>MOSS 官方风格（整体自然语言段落）</option>
+                <option value="详细描述（通用）">详细描述（通用自然语言）</option>
+                <option value="MOSS · 练画风（不描述画风）">MOSS · 练画风（只描述内容）</option>
+                <option value="简短描述">简短描述"/option>
+              </select>
+            </div>
+            <div class="check-row-wrap">
+              <label class="check-inline">
+                <input id="chk-5050-4bit" type="checkbox" checked />
+                <span>4bit 省显存（推荐）</span>
+              </label>
+              <label class="check-inline">
+                <input id="chk-5050-nostyle" type="checkbox" />
+                <span>不描述画风</span>
+              </label>
+            </div>
+            <div id="interrogate-5050-hint" class="sub-hint mt-8">5050 本地免费无审查；WD14 秒级出词，VLM 自然语言用完自动释放显存。</div>
+          </div>
+
+          <!-- 引擎 B：外缘保API -->
+          <div id="interrogate-api-panel" class="interrogate-panel hidden">
+            <div class="field">
+              <label class="field-label">常用平台预设（手机直连推荐智谱免费或硅基流动）</label>
+              <select id="sel-api-preset"></select>
+              <div id="api-preset-hint" class="sub-hint mt-8"></div>
+            </div>
+            <div class="field">
+              <label class="field-label">API Base URL</label>
+              <input id="inp-api-url" type="url" placeholder="https://open.bigmodel.cn/api/paas/v4" />
+            </div>
+            <div class="field">
+              <div class="row-between mb-6">
+                <label class="field-label" style="margin:0">模型名称（反推 / AI 改词共用）</label>
+                <button id="btn-fetch-api-models" class="btn-mini" type="button">拉取模型列表</button>
+              </div>
+              <div id="api-model-picker-wrap" class="api-model-picker-wrap hidden">
+                <input id="inp-api-model-search" type="search" class="hidden" placeholder="搜索过滤模型名..." />
+                <select id="sel-api-model"></select>
+              </div>
+              <input id="inp-api-model" type="text" placeholder="glm-4v-flash（点右上角拉取或手填）" />
+              <div id="api-model-fetch-hint" class="sub-hint mt-6"></div>
+            </div>
+            <div class="field">
+              <label class="field-label">图片反推输出格式</label>
+              <select id="sel-api-format">
+                <option value="moss_layout">MOSS 分框 JSON（推荐）</option>
+                <option value="natural">MOSS 自然语言段落</option>
+                <option value="tags">Danbooru 标签</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field-label">API Key（仅保存在本机浏览器/App）</label>
+              <div class="api-key-wrap">
+                <input id="inp-api-key" type="password" placeholder="粘贴 API Key..." autocomplete="off" />
+                <button id="btn-toggle-api-key" class="btn-mini" type="button">显示</button>
+              </div>
+            </div>
+          </div>
+
+          <button id="btn-run-interrogate" class="btn-primary full-w mt-10" type="button">开始反推提示词</button>
+
+          <div id="interrogate-result-box" class="interrogate-result hidden mt-10">
+            <div class="row-between mb-6">
+              <span id="interrogate-saved-flag" class="badge ok">✓ 已自动存入提示词框</span>
+              <span id="interrogate-format-badge" class="badge muted">MOSS 文本</span>
+            </div>
+            <div id="interrogate-note" class="sub-hint mb-6 hidden"></div>
+            <textarea id="inp-interrogate-output" rows="5" spellcheck="false" placeholder="反推结果可在这里直接编辑..."></textarea>
+            <div class="interrogate-actions mt-8">
+              <button id="btn-ir-replace" class="btn-primary" type="button">覆盖填入</button>
+              <button id="btn-ir-append" class="btn-secondary" type="button">追加填入</button>
+              <button id="btn-ir-to-moss" class="btn-secondary" type="button">填入 MOSS 分框</button>
+              <button id="btn-ir-copy" class="btn-secondary" type="button">复制</button>
+              <button id="btn-ir-star" class="btn-secondary" type="button">收藏</button>
+              <button id="btn-ir-save-edit" class="btn-secondary" type="button">保存修改</button>
+            </div>
+            <button id="btn-ir-save-char" class="btn-secondary full-w mt-8" type="button">👤 存为角色卡</button>
+          </div>
+        </div>
+
+        <!-- 相册识图复刻 -->
+        <div class="card">
+          <div class="row-between mb-8">
+            <span class="section-label">相册识图复刻（PNG 解析）</span>
+            <span class="badge">400 校验</span>
+          </div>
+          <label class="upload-dropzone">
+            <input id="inp-parse-png" type="file" accept="image/png,.png" hidden />
+            <span class="upload-title">选择手机里的 PNG 图片</span>
+            <span class="sub-hint">支持 ComfyUI / MOSS / A1111 / NovelAI 元数据</span>
+          </label>
+          <div id="parse-result" class="hidden mt-10"></div>
+        </div>
+
+        <!-- 人设& 技能包（注：AI 对话改词 / AI 洗稿）-->
+        <div id="card-persona" class="card">
+          <div class="row-between mb-8">
+            <div class="row-gap">
+              <span class="section-label">人设& 技能包</span>
+              <span id="persona-status-badge" class="badge">未启用</span>
+            </div>
+            <div class="row-gap">
+              <button id="btn-persona-reset" class="link-btn" type="button">恢复默认</button>
+              <button id="btn-persona-save" class="btn-mini" type="button">保存</button>
+            </div>
+          </div>
+          <div class="sub-hint mb-8">注入到「AI 对话改词」的系统提示词中。只影响 AI 的语气与提示词知识，不改动生图链路。</div>
+
+          <label class="check-inline mb-8">
+            <input id="chk-persona-enabled" type="checkbox" checked />
+            <span>启用（关闭后 AI 回到默认助手口吻）</span>
+          </label>
+
+          <div class="field">
+            <div class="row-between mb-6">
+              <label class="field-label" style="margin:0">人设提示词</label>
+              <span id="persona-char-count" class="sub-hint">0 / 6000</span>
+            </div>
+            <textarea id="inp-persona-prompt" rows="8" placeholder="写下这个 AI 是谁、怎么称呼你、说话什么调子..."></textarea>
+          </div>
+
+          <div class="row-between mt-10 mb-8">
+            <span class="field-label" style="margin:0">技能包</span>
+            <div class="row-gap">
+              <span id="persona-skill-budget" class="sub-hint">0 字符</span>
+              <button id="btn-persona-add-skill" class="btn-mini" type="button">+ 新建</button>
+              <button id="btn-persona-import-skill" class="btn-mini" type="button">导入文件</button>
+            </div>
+          </div>
+          <input id="inp-persona-skill-file" type="file" accept=".md,.txt,.json" hidden />
+          <div id="persona-skill-list" class="stack-sm"></div>
+          <div class="sub-hint mt-6">注入上限：12000 字符；超出部分不装入并会提示。技能是小抄，不是全文——整份 174KB 塞进 system prompt 会让输出跑偏。</div>
+        </div>
+
+        <!-- 任务队列 -->
+        <div class="card">
+          <div class="row-between mb-8">
+            <span class="section-label">任务队列</span>
+            <button id="btn-clear-queue" class="link-btn" type="button">清理已完成</button>
+          </div>
+          <div id="queue-list" class="stack-sm">
+            <div class="sub-hint">暂无任务</div>
+          </div>
+        </div>
+
+        <!-- 5050 节点与双路穿透连接 -->
+        <div class="card">
+          <div class="row-between mb-8">
+            <span class="section-label">5050 算力机连接</span>
+            <div class="seg-control" id="remote-mode-seg">
+              <button type="button" class="seg-btn active" data-rmode="lan">🏠 局域网</button>
+              <button type="button" class="seg-btn" data-rmode="tunnel">🌐 外网穿透</button>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label">局域网地址（家里 Wi-Fi）</label>
+            <input id="inp-comfy-url" type="url" placeholder="http://192.168.1.100:8188" />
+          </div>
+          <div class="field">
+            <label class="field-label">外网穿透地址（Cloudflare Tunnel）</label>
+            <input id="inp-tunnel-url" type="url" placeholder="https://comfy.example.com" />
+          </div>
+          <div class="field">
+            <label class="field-label">穿透访问密钥（可选 · 配合 Cloudflare WAF 防蹭卡）</label>
+            <div class="input-row-inline">
+              <input id="inp-tunnel-key" type="password" autocomplete="off" placeholder="留空不加密；填入后仅带此密钥可访问" />
+              <button id="btn-gen-tunnel-key" class="btn-secondary btn-compact" type="button" title="生成随机密钥">随机</button>
+              <button id="btn-copy-waf-rule" class="btn-secondary btn-compact" type="button" title="复制 Cloudflare WAF 拦截规则">复制WAF</button>
+            </div>
+          </div>
+          <label class="check-inline mb-8">
+            <input id="chk-auto-fallback" type="checkbox" checked />
+            <span>局域网优先（离线自动切穿透，回家自动切回局域网直连）</span>
+          </label>
+          <div class="grid-3 mt-8">
+            <button id="btn-save-url" class="btn-primary" type="button">保存重连</button>
+            <button id="btn-sync-models" class="btn-secondary" type="button">同步模型</button>
+            <button id="btn-ping-routes" class="btn-secondary" type="button">双路测速</button>
+          </div>
+          <div id="node-vram-wrap" class="vram-bar-wrap hidden">
+            <div class="row-between">
+              <span class="sub-hint">5050 显存占用</span>
+              <span id="node-vram-text" class="sub-hint">0 / 0 GB</span>
+            </div>
+            <div class="vram-bar-track"><div id="node-vram-fill" class="vram-bar-fill"></div></div>
+          </div>
+          <div id="node-detail-info" class="sub-hint mt-8">未同步远端</div>
+          <div id="route-ping-result" class="sub-hint mt-6 hidden"></div>
+        </div>
+
+        <!-- 远程终端 & Cloudflare 穿透助手 -->
+        <div class="card">
+          <div class="row-between mb-8">
+            <span class="section-label">远程终端 & Cloudflare 穿透</span>
+            <span class="badge">跨网直连</span>
+          </div>
+          <div class="field">
+            <label class="field-label">远程网页终端地址（ttyd 或网页 SSH）</label>
+            <input id="inp-terminal-url" type="url" placeholder="https://term.example.com" />
+          </div>
+          <div class="grid-2 mt-8">
+            <button id="btn-open-term-modal" class="btn-primary" type="button">站内打开终端</button>
+            <button id="btn-open-term-ext" class="btn-secondary" type="button">浏览器打开</button>
+          </div>
+          <details class="sub-accordion mt-10">
+            <summary class="sub-accordion-head">5050 启动命令与一键脚本（在 5050 上跑）</summary>
+            <div class="sub-accordion-body">
+              <div class="sub-hint mb-8">注：电脑未开启隧道时手机无法隔空唤醒；在 5050 电脑跑一次下面命令或双击生成的 <code>.bat</code>，出门切 4G/5G 即可直接连。</div>
+              <div class="grid-2 mb-8">
+                <div class="field" style="margin-bottom:0">
+                  <label class="field-label">终端账号</label>
+                  <input id="inp-ttyd-user" type="text" value="moss" placeholder="moss" />
+                </div>
+                <div class="field" style="margin-bottom:0">
+                  <label class="field-label">终端密码（防外人访问）</label>
+                  <input id="inp-ttyd-pass" type="text" placeholder="设置强密码" />
+                </div>
+              </div>
+              <div class="grid-2 mb-8">
+                <button id="btn-copy-cf-comfy" class="btn-secondary" type="button">复制 8188 穿透命令</button>
+                <button id="btn-copy-cf-term" class="btn-secondary" type="button">复制终端穿透命令</button>
+              </div>
+              <button id="btn-dl-cf-bat" class="btn-primary full-w" type="button">下载 5050 一键启动脚本（.bat）</button>
+            </div>
+          </details>
+        </div>
+
+        <!-- 外观与主题 -->
+        <div class="card">
+          <div class="row-between">
+            <div>
+              <div class="section-label">外观与主题</div>
+              <div id="tools-theme-label" class="sub-hint mt-8">终末黑黄 · 深色</div>
+            </div>
+            <button id="btn-tools-open-theme" class="btn-secondary" type="button">切换风格</button>
+          </div>
+        </div>
+
+        <!-- 配置与角色卡导入导出 -->
+        <div class="card">
+          <div class="section-label mb-8">配置与数据管理</div>
+          <div class="stack-sm">
+            <button id="btn-export-full-backup" class="btn-primary" type="button">导出全量备份（提示词 / 设置 / 角色 / 人设）</button>
+            <button id="btn-export-full-backup-gallery" class="btn-secondary" type="button">导出全量备份（含画廊图片缓存）</button>
+            <label class="btn-secondary file-btn">
+              导入全量备份 JSON（恢复提示词 / 设置 / 画廊              <input id="inp-import-full-backup" type="file" accept=".json,application/json" hidden />
+            </label>
+            <label class="btn-secondary file-btn">
+              一键导入配置（moss_setup.json / 桌面端 config.json）
+              <input id="inp-import-config" type="file" accept=".json,application/json" hidden />
+            </label>
+            <button id="btn-tools-char-mgr" class="btn-secondary" type="button">管理 / 导入角色卡（.json / .b64）</button>
+            <button id="btn-seed-local-chars" class="btn-secondary" type="button">一键载入词库原创角色（9 张 · 无服装）</button>
+            <button id="btn-export-config" class="btn-secondary" type="button">仅导出画风与远端配置 JSON</button>
+          </div>
+          <div id="backup-status-hint" class="sub-hint mt-8">导出文件优先写入 Documents/MOSS_Studio，同时可调用系统分享保存或发往电脑。</div>
+        </div>
+      </section>
+      <!-- ================= TAB 4: 词库 ================= -->
+      <section id="page-forge" class="page">
+        <div class="section">
+          <div class="forge-sticky">
+          <div class="forge-top">
+            <div class="forge-search">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+              <input id="forge-q" type="search" placeholder="搜中文 / 英文 / 拼音首字母（如 cx、fll）" autocomplete="off" />
+            </div>
+            <label class="forge-nsfw-l"><input type="checkbox" id="forge-nsfw" /><span>NSFW</span></label>
+          </div>
+          <div id="forge-cur" class="forge-cur">
+            <div class="forge-cur-h">
+              <span class="forge-cur-t">当前提示词</span>
+              <span id="forge-cur-count" class="forge-cur-c">0 字</span>
+              <button id="forge-cur-toggle" type="button">展开</button>
+            </div>
+            <div id="forge-cur-pre" class="forge-cur-pre">还没有内容，点下面的标签加入</div>
+            <textarea id="forge-cur-text" class="forge-cur-text hidden" rows="3" spellcheck="false" placeholder="实时同步「生图」页的提示词框，可直接改"></textarea>
+          </div>
+          <div id="forge-seg" class="forge-seg">
+            <button type="button" class="forge-seg-btn active" data-ftype="tags">标签</button>
+            <button type="button" class="forge-seg-btn" data-ftype="chars">角色</button>
+            <button type="button" class="forge-seg-btn" data-ftype="local">原创</button>
+            <button type="button" class="forge-seg-btn" data-ftype="presets">预设</button>
+            <button type="button" class="forge-seg-btn" data-ftype="templates">模板</button>
+          </div>
+            
+            <div id="forge-cats" class="forge-cats"></div>
+          </div>
+          <div class="forge-ops">
+              <button id="forge-op-natural" type="button" title="把当前正向标签整理成 MOSS 自然语言草稿"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20L14 10"/><path d="M14 6l4 4"/><path d="M16 3l.8 1.7 1.7.8-1.7.8-.8 1.7-.8-1.7-1.7-.8 1.7-.8z"/></svg>转成自然语言</button>
+              <button id="forge-op-neg" type="button" title="按当前正向推导负向词（长及脚全量版）"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg>智能推负向</button>
+            </div>
+          <div id="forge-result" class="forge-result hidden">
+            <div class="forge-result-h">
+              <span id="forge-result-title">结果</span>
+              <button id="forge-result-close" type="button" aria-label="关闭">✕</button>
+            </div>
+            <textarea id="forge-result-text" rows="4" spellcheck="false" readonly></textarea>
+            <div class="forge-result-acts">
+              <button id="forge-result-append" type="button" class="hidden">＋ 追加</button>
+              <button id="forge-result-replace" type="button" class="hidden">⇄ 替换</button>
+              <button id="forge-result-copy" type="button">复制</button>
+              <button id="forge-result-apply" type="button">填入输入框</button>
+              <button id="forge-result-alt" type="button" class="hidden">填入 MOSS 描述框</button>
+            </div>
+          </div>
+          <div id="forge-list" class="forge-list"></div>
+          <div class="sub-hint mt-8">点一下就追加到「生图」的提示词框；再点一次不会重复加。</div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 首页悬浮生成按钮 -->
+    <div id="gen-bar" class="gen-bar">
+      <button id="btn-generate" class="btn-generate" type="button">
+        <span id="gen-progress-fill" class="gen-progress-fill"></span>
+        <span id="btn-gen-label">开始生成</span>
+        <span id="btn-gen-sub" class="gen-sub"></span>
+      </button>
+      <button id="btn-gen-queue" class="btn-gen-queue hidden" type="button">队列 (0)</button>
+    </div>
+
+    <div id="forge-tray" class="forge-tray hidden">
+      <span class="forge-tray-l">已加 <b id="forge-tray-count">0</b> 字</span>
+      <button id="forge-tray-reset" type="button" class="btn-mini">清零</button>
+      <button id="forge-tray-go" type="button" class="btn-primary">去生成</button>
+    </div>
+
+    <!-- 底部 4 Tab 导航 -->
+    <nav class="tabbar">
+      <button type="button" class="tab-item active" data-tab="create">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.5 5.5L20 11l-5.5 2.5L12 19l-2.5-5.5L4 11l5.5-2.5L12 3z"/></svg>
+        <span>生图</span>
+      </button>
+      <button type="button" class="tab-item" data-tab="gallery">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+        <span>画廊</span>
+      </button>
+      <button type="button" class="tab-item" data-tab="tools">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span>工具</span>
+        <span id="queue-badge" class="tab-badge hidden">0</span>
+      </button>
+      <button type="button" class="tab-item" data-tab="forge">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h6v6H4zM14 5h6v6h-6zM4 15h6v4H4zM14 13h6v6h-6z"/></svg>
+        <span>词库</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- 大图预览 Lightbox -->
+  <div id="lightbox" class="modal hidden">
+    <div class="lightbox-top">
+      <button id="lb-close" class="icon-btn" type="button">✕</button>
+      <span id="lb-counter" class="lb-counter">1 / 1</span>
+      <button id="lb-delete" class="icon-btn danger" type="button">删除</button>
+    </div>
+    <div id="lb-stage" class="lightbox-stage">
+      <img id="lb-img" alt="preview" />
+    </div>
+    <div id="lb-meta" class="lightbox-meta"></div>
+    <div class="lightbox-actions">
+      <button id="lb-save" class="btn-secondary" type="button">存相册</button>
+      <button id="lb-fav" class="btn-secondary" type="button">收藏</button>
+      <button id="lb-interrogate" class="btn-secondary" type="button">反推</button>
+      <button id="lb-reuse" class="btn-primary" type="button">做同款</button>
+    </div>
+  </div>
+
+  <!-- 角色卡管理弹窗（空壳，用户自行导入） -->
+  <div id="modal-chars" class="modal hidden">
+    <div class="sheet">
+      <div class="row-between mb-10">
+        <h3>角色卡管理</h3>
+        <button id="btn-close-chars" class="icon-btn" type="button">✕</button>
+      </div>
+      <p class="sub-hint mb-10">软件内置为空，不会搬运私有角色卡。你可以从手机导入自己的 <code>.json</code> ——<code>.b64</code> 角色卡文件，或手动新建。</p>
+      <div class="grid-2 mb-10">
+        <label class="btn-primary file-btn">
+          导入 .json / .b64
+          <input id="inp-import-chars" type="file" accept=".json,.b64,.txt" hidden />
+        </label>
+        <button id="btn-new-char" class="btn-secondary" type="button">+ 手动新建</button>
+      </div>
+      <div id="char-editor" class="card compact-card hidden mb-10">
+        <input id="inp-char-name" type="text" placeholder="角色名称（如：角色A）" class="mb-6" />
+        <input id="inp-char-trigger" type="text" placeholder="简短标签/备注（可选）" class="mb-6" />
+        <textarea id="inp-char-prompt" rows="3" placeholder="外貌与服装提示词..."></textarea>
+        <div class="grid-2 mt-8">
+          <button id="btn-save-char" class="btn-primary" type="button">保存角色</button>
+          <button id="btn-cancel-char" class="btn-secondary" type="button">取消</button>
+        </div>
+      </div>
+      <div id="char-mgr-list" class="stack-sm scroll-y"></div>
+    </div>
+  </div>
+
+  <!-- 收藏画风选择弹窗 -->
+  <div id="modal-combo-picker" class="modal hidden">
+    <div class="sheet sheet-tall">
+      <div class="row-between mb-10">
+        <div class="row-gap">
+          <h3>选择画风组合</h3>
+          <span id="picker-combo-count" class="badge muted">0 张</span>
+        </div>
+        <div class="row-gap">
+          <button id="btn-import-recipe" class="link-btn" type="button">导入配方</button>
+          <button id="btn-manage-combos" class="link-btn" type="button">管理</button>
+          <button id="btn-close-combo-picker" class="icon-btn" type="button">✕</button>
+        </div>
+      </div>
+      <div class="row-between mb-8">
+        <div class="seg-control" id="combo-family-seg">
+          <button type="button" class="seg-btn active" data-family="all">全部</button>
+          <button type="button" class="seg-btn" data-family="moss">MOSS</button>
+          <button type="button" class="seg-btn" data-family="anima">Anima</button>
+        </div>
+        <span class="sub-hint">点卡片可切换 / 叠加 / 分享配方</span>
+      </div>
+      <div id="recipe-import-box" class="parse-box mb-8 hidden">
+        <textarea id="inp-recipe-json" rows="3" placeholder="粘贴 moss-recipe/1 单条配方 JSON..."></textarea>
+        <div class="grid-2 mt-8">
+          <button id="btn-confirm-import-recipe" class="btn-primary" type="button">导入并保存</button>
+          <button id="btn-cancel-import-recipe" class="btn-secondary" type="button">取消</button>
+        </div>
+      </div>
+      <div id="combo-picker-list" class="combo-picker-list stack-sm"></div>
+    </div>
+  </div>
+
+  <!-- 保存收藏画风弹窗 -->
+  <div id="modal-combo" class="modal hidden">
+    <div class="sheet">
+      <div class="row-between mb-10">
+        <h3>保存为收藏画风</h3>
+        <button id="btn-close-combo" class="icon-btn" type="button">✕</button>
+      </div>
+      <div class="field">
+        <label class="field-label">画风名称</label>
+        <input id="inp-combo-name" type="text" placeholder="如：我的常用厚涂" />
+      </div>
+      <div class="field">
+        <label class="field-label">简短备注（可选）</label>
+        <input id="inp-combo-desc" type="text" placeholder="如：8步DDMD + 柔光" />
+      </div>
+      <div class="grid-2 mt-10">
+        <button id="btn-confirm-combo" class="btn-primary" type="button">保存</button>
+        <button id="btn-cancel-combo" class="btn-secondary" type="button">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 持久化提示词库 / 反推历史弹窗 -->
+  <div id="modal-prompt-vault" class="modal hidden">
+    <div class="sheet sheet-tall">
+      <div class="row-between mb-10">
+        <div class="row-gap">
+          <h3>提示词库 / 反推历史</h3>
+          <span id="vault-modal-count" class="badge muted">0 张</span>
+        </div>
+        <button id="btn-close-vault" class="icon-btn" type="button">✕</button>
+      </div>
+      <div class="gallery-toolbar">
+        <div class="seg-control" id="vault-filter-seg">
+          <button type="button" class="seg-btn active" data-filter="all">全部</button>
+          <button type="button" class="seg-btn" data-filter="starred">收藏</button>
+        </div>
+        <input id="inp-vault-search" class="search-input" type="search" placeholder="搜索提示词或来源..." />
+      </div>
+      <div id="vault-list" class="combo-picker-list stack-sm"></div>
+    </div>
+  </div>
+
+  <!-- 远程网页终端弹窗 -->
+  <div id="modal-terminal" class="modal hidden">
+    <div class="sheet sheet-terminal">
+      <div class="row-between mb-6">
+        <h3>5050 远程终端</h3>
+        <div class="row-gap">
+          <button id="btn-term-reload" class="btn-mini" type="button">刷新</button>
+          <button id="btn-term-ext" class="btn-mini" type="button">浏览</button>
+          <button id="btn-close-term" class="icon-btn" type="button">✕</button>
+        </div>
+      </div>
+      <div id="term-url-bar" class="term-url-bar sub-hint"></div>
+      <iframe id="term-iframe" class="terminal-frame" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
+      <div class="sub-hint mt-8">如遇安全策略禁止内嵌，请点右上角「浏览器 ↗」直接打开。</div>
+    </div>
+  </div>
+
+  <!-- 外观与主题弹窗 -->
+  <div id="modal-theme" class="modal hidden">
+    <div class="sheet sheet-tall">
+      <div class="row-between mb-10">
+        <h3>外观与主题</h3>
+        <button id="btn-close-theme" class="icon-btn" type="button">✕</button>
+      </div>
+      <div class="theme-wheel-stage">
+        <div class="theme-pointer" aria-hidden="true"></div>
+        <div id="theme-wheel-mount" class="theme-wheel-mount"></div>
+        <button id="btn-wheel-next" class="theme-wheel-center" type="button">
+          <span id="wheel-center-name" class="wheel-center-name">终末</span>
+          <span class="wheel-center-hint">点击转格</span>
+        </button>
+      </div>
+      <div class="theme-info-card">
+        <div id="theme-title" class="theme-title">终末黑黄 · 工业原色</div>
+        <div id="theme-desc" class="sub-hint mt-8">NekoBrush 经典炭黑荧光黄工业界面</div>
+        <div id="theme-swatches" class="theme-swatches"></div>
+        <div class="row-between">
+          <div class="seg-control" id="theme-mode-seg">
+            <button type="button" class="seg-btn active" data-theme-mode="dark">深色</button>
+            <button type="button" class="seg-btn" data-theme-mode="light">浅色</button>
+          </div>
+          <button id="btn-theme-reset" class="btn-secondary" type="button">恢复默认</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 出图队列弹窗（随时查看与取消/中断任务） -->
+  <div id="modal-queue" class="modal hidden">
+    <div class="sheet sheet-tall">
+      <div class="row-between mb-10">
+        <div class="row-gap">
+          <h3>出图队列</h3>
+          <span id="modal-queue-summary" class="badge muted">0 个任务</span>
+        </div>
+        <button id="btn-close-queue" class="icon-btn" type="button">✕</button>
+      </div>
+      <div class="queue-actions-bar mb-10">
+        <button id="btn-q-interrupt" class="btn-secondary btn-compact danger-text" type="button">中断当前</button>
+        <button id="btn-q-cancel-all" class="btn-secondary btn-compact" type="button">🗑 取消待跑</button>
+        <button id="btn-q-clear-done" class="btn-secondary btn-compact" type="button">🧹 清理已结束任务</button>
+      </div>
+      <div id="modal-queue-list" class="combo-picker-list stack-sm"></div>
+    </div>
+  </div>
+
+  <!-- 剔除原角色弹窗 -->
+  <div id="modal-strip-char" class="modal hidden">
+    <div class="sheet sheet-tall">
+      <div class="row-between mb-10">
+        <h3>剔除 / 替换原角色</h3>
+        <button id="btn-close-strip" class="icon-btn" type="button">✕</button>
+      </div>
+      <p id="strip-char-hint" class="sub-hint mb-10">清除原图提示词里的人物外貌、姓名与服装，保留画风、构图、光线与场景（支持点击撤销恢复）</p>
+      <div id="strip-char-boxes-wrap" class="hidden mb-10">
+        <label class="field-label">检测到人物分框（可逐个选择保留 / 清空 / 删除 / 换角色）</label>
+        <div id="strip-char-boxes-list" class="stack-sm"></div>
+      </div>
+      <div class="field">
+        <label class="field-label">额外指定要删掉的名字 / 词（可选，逗号分隔）</label>
+        <input id="inp-strip-keywords" type="text" placeholder="例如：Hoshino, pink hair, halo" />
+      </div>
+      <label id="wrap-strip-keep-bbox" class="check-inline mb-8">
+        <input id="chk-strip-keep-bbox" type="checkbox" checked />
+        <span>MOSS 模式保留人物 bbox 站位框（方便直接套用顶部角色卡）</span>
+      </label>
+      <label id="wrap-strip-use-char" class="check-inline mb-10 hidden">
+        <input id="chk-strip-use-char" type="checkbox" checked />
+        <span id="lbl-strip-active-char">直接替换为当前选中角色卡</span>
+      </label>
+      <div class="stack-sm">
+        <button id="btn-strip-local" class="btn-secondary full-w" type="button">本地极速剔除（离线 0 秒）</button>
+        <button id="btn-strip-ai" class="btn-primary full-w" type="button">AI 精准洗稿剔除（复用外部 API）</button>
+        <button id="btn-strip-jump-ai-chat" class="btn-secondary full-w" type="button">💬 多人/ 改细节？打开 AI 对话改词</button>
+      </div>
+      <div id="strip-ai-status" class="sub-hint mt-8"></div>
+    </div>
+  </div>
+
+  <!-- AI 对话改词弹窗（复用 工具 外部 API）-->
+  <div id="modal-ai-edit" class="modal hidden">
+    <div class="sheet sheet-ai-chat">
+      <div class="row-between mb-6">
+        <div class="row-gap" style="min-width:0">
+          <h3>💬 AI 对话改词</h3>
+          <button id="btn-ai-edit-model-badge" class="badge muted ai-model-badge-btn" type="button" title="点击去工具页切换外部 API 模型">未配置 API</button>
+        </div>
+        <div class="row-gap">
+          <button id="btn-ai-edit-clear" class="btn-mini" type="button">清空对话</button>
+          <button id="btn-close-ai-edit" class="icon-btn" type="button">✕</button>
+        </div>
+      </div>
+      <div id="ai-edit-context-bar" class="sub-hint mb-6"></div>
+      <div id="ai-edit-quick-chips" class="chip-strip ai-quick-chips mb-8"></div>
+      <div id="ai-edit-messages" class="ai-chat-messages"></div>
+      <div class="ai-chat-input-bar mt-8">
+        <textarea id="inp-ai-edit-msg" rows="2" placeholder="直接说想改哪里，如：把左边女生换成莓莓，右边大叔留着，改成雨夜霓虹..."></textarea>
+        <button id="btn-ai-edit-send" class="btn-primary ai-send-btn" type="button">发送</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="js/storage.js?v=62"></script>
+  <script src="js/persona.js?v=62"></script>
+  <script src="js/themes.js?v=62"></script>
+  <script src="js/png_parser.js?v=62"></script>
+  <script src="js/comfy.js?v=62"></script>
+  <script src="js/interrogate.js?v=62"></script>
+  <script src="data/forge/neg_rules.js?v=62"></script>
+  <script src="js/forge_ops.js?v=62"></script>
+  <script src="js/forge.js?v=62"></script>
+  <script src="js/app.js?v=62"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "remote": {
+    "name": "我的 ComfyUI 算力机",
+    "comfy_url": "http://192.168.1.100:8188",
+    "tunnel_url": "https://comfy.example.com",
+    "tunnel_key": "",
+    "terminal_url": "",
+    "active_mode": "lan",
+    "auto_fallback": true
+  },
+  "vision_api": {
+    "engine": "api",
+    "apiPreset": "custom",
+    "apiBaseUrl": "https://api.example.com/v1",
+    "apiModel": "your-vision-model",
+    "apiKey": "",
+    "apiFormat": "natural"
+  }
+}

@@ -1,0 +1,28 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"></head><body>
+<iframe id="f" src="index.html" style="width:430px;height:932px;border:0"></iframe><pre id="out">pending</pre>
+<script>
+var r={},f=document.getElementById('f');
+f.addEventListener('load',function(){
+  var d=f.contentDocument,w=f.contentWindow;
+  r.ops=!!w.MossForgeOps; r.negData=!!w.MOSS_FORGE_NEG;
+  d.querySelector('.tab-item[data-tab="forge"]').click();
+  setTimeout(function(){
+    var raw=d.getElementById('inp-raw-prompt'), neg=d.getElementById('inp-negative'), sum=d.getElementById('inp-moss-summary');
+    r.rawExists=!!raw; r.negExists=!!neg; r.sumExists=!!sum;
+    r.negVisible=neg?getComputedStyle(neg).display:'-';
+    r.negInCreateHidden=neg?getComputedStyle(neg.closest('.page')||neg).display:'-';
+    raw.value='1girl, solo, outdoors, day, backlighting, smile';
+    var bNeg=d.getElementById('forge-op-neg');
+    r.hasNegBtn=!!bNeg; r.negBound=bNeg?!!bNeg.dataset.bound:'-';
+    if(bNeg) bNeg.click();
+    r.negAfter=(neg&&neg.value||'').slice(0,70);
+    r.toastAfter=(d.getElementById('toast')||{}).textContent||'';
+    r.toastHidden=(d.getElementById('toast')||{classList:{contains:function(){return true}}}).classList.contains('hidden');
+    var bNat=d.getElementById('forge-op-natural');
+    r.natBound=bNat?!!bNat.dataset.bound:'-';
+    if(bNat) bNat.click();
+    r.sumAfter=(sum&&sum.value||'').slice(0,70);
+    document.getElementById('out').textContent='RESULT '+JSON.stringify(r);
+  },1400);
+});
+</script></body></html>
